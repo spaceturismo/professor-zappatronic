@@ -1,0 +1,10 @@
+.mini { min-width: 0; overflow: auto; }
+.mini-content { min-width: 0; }
+.mini-view-tools { display: flex; align-items: center; gap: 4px; justify-content: flex-end; margin-bottom: 8px; }
+.mini-view-tools button { display: inline-flex; justify-content: center; align-items: center; width: 44px; min-height: 44px; padding: 4px; }
+.mini-view-tools svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mini:fullscreen, .mini.mini-expanded { width: 100%; height: 100%; max-width: none; margin: 0; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: #171717; overflow: auto; border-radius: 0; }
+.mini.mini-expanded { position: fixed; inset: 0; z-index: 10000; height: 100dvh; }
+.mini:fullscreen .mini-view-tools, .mini.mini-expanded .mini-view-tools { position: sticky; top: 0; z-index: 2; background: #171717; }
+.mini:fullscreen .mini-content, .mini.mini-expanded .mini-content { max-width: 720px; margin: auto; }
+.mini:fullscreen .keypad-frame, .mini.mini-expanded .keypad-frame { height: calc(100dvh - 180px); min-height: 320px; }

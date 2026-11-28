@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Player | Professor Zappatronic</title>
+  <link rel="icon" type="image/svg+xml" href="images/lightning-bolt.svg">
+  <link rel="stylesheet" href="player.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <main id="player">
+    <header id="toolbar">
+      <a class="tool" href="./#games" aria-label="Back to catalog" title="Back to catalog"><svg aria-hidden="true"><use href="#arrow-left"/></svg></a>
+      <h1 id="title">Game Player</h1>
+      <button class="tool" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true"><use href="#zoom-out-icon"/></svg></button>
+      <button id="zoom-reset" type="button" aria-label="Reset zoom" title="Reset zoom">100%</button>
+      <button class="tool" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true"><use href="#zoom-in-icon"/></svg></button>
+      <button class="tool" id="pan" type="button" aria-label="Pan zoomed game" title="Pan zoomed game" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#move"/></svg></button>
+      <button class="tool" id="fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false"><svg aria-hidden="true"><use href="#maximize"/></svg></button>
+    </header>
+    <div id="viewport"><div id="surface"><iframe id="game" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe></div></div>
+    <div id="pan-layer" hidden></div>
+    <p id="status" role="status" hidden></p>
+  </main>
+  <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M5 12h14"/></symbol>
+    <symbol id="zoom-in-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></symbol>
+    <symbol id="zoom-out-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></symbol>
+    <symbol id="maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></symbol>
+    <symbol id="minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3m13-5v3a2 2 0 0 0 2 2h3M3 16h3a2 2 0 0 1 2 2v3m13-5h-3a2 2 0 0 0-2 2v3"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="m5 9-3 3 3 3m4-10 3-3 3 3m4 4 3 3-3 3m-4 4-3 3-3-3M2 12h20M12 2v20"/></symbol>
+  </svg>
+</body>
+</html>

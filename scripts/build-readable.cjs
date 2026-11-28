@@ -44,7 +44,7 @@ function escape(value) {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 }
 function renderListing(entries) {
-  return entries.map(game => '<article><h3><a href="' + escape(game.url) + '">' + escape(game.name) + '</a></h3><p>' + escape(game.description) + '</p><p>' + escape(game.genre) + ' | ' + escape({friendly:'Mobile-friendly',desktop:'Desktop only',unknown:'Mobile support not verified'}[game.mobileSupport]) + '</p></article>').join('\n');
+  return entries.map(game => '<article><h3><a href="player.html?game=' + encodeURIComponent(game.slug) + '">' + escape(game.name) + '</a></h3><p>' + escape(game.description) + '</p><p>' + escape(game.genre) + ' | ' + escape({friendly:'Mobile-friendly',desktop:'Desktop only',unknown:'Mobile support not verified'}[game.mobileSupport]) + '</p><p><a href="' + escape(game.url) + '">Open directly</a></p></article>').join('\n');
 }
 const listing = renderListing(playable);
 const appListing = renderListing(apps);

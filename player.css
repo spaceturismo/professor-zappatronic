@@ -1,0 +1,23 @@
+:root { color-scheme: dark; --surface: #171717; --line: #454545; --ink: #f5f5f5; --accent: #ffe14a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #090909; color: var(--ink); font-family: 'Trebuchet MS', sans-serif; letter-spacing: 0; }
+#player { width: 100%; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #090909; }
+#toolbar { position: relative; z-index: 2; display: flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 4px max(4px, env(safe-area-inset-right)) 4px max(4px, env(safe-area-inset-left)); background: var(--surface); border-bottom: 1px solid var(--line); }
+h1 { flex: 1; min-width: 0; font-size: 14px; margin: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button, .tool { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+#zoom-reset { width: 54px; font: bold 13px 'Trebuchet MS', sans-serif; }
+button:hover, .tool:hover { background: #303030; }
+button:focus-visible, .tool:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+button:disabled { opacity: .35; cursor: default; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#icons { display: none; }
+#viewport { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+#surface { position: relative; }
+#game { position: absolute; top: 0; left: 0; border: 0; transform-origin: top left; background: #090909; }
+#status { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; right: 12px; margin: 0; padding: 12px; font-size: 14px; background: #303030; border: 1px solid var(--line); pointer-events: none; }
+#player.expanded #toolbar { justify-content: flex-end; padding-top: max(4px, env(safe-area-inset-top)); }
+#player.expanded #toolbar h1, #player.expanded #toolbar a { display: none; }
+#player:fullscreen { height: 100%; }
+#pan-layer { position: absolute; inset: 0; z-index: 1; touch-action: none; cursor: grab; }
+#pan-layer:active { cursor: grabbing; }
+#pan[aria-pressed="true"] { color: var(--accent); background: #303030; }

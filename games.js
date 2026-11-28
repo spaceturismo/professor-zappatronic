@@ -105,6 +105,7 @@
   var appSlugs = ['math-meadow', 'claude-in-claude-demo-mode', 'business-plan-maker', 'beat-painter', 'pitch-slots', 'deck-studio'];
   var catalogUrls = { 'deck-studio': 'https://zappatronic.com/apps/deck-studio/', 'beat-painter': 'https://zappatronic.com/apps/beat-painter/index.html', 'pitch-slots': 'https://zappatronic.com/apps/pitch-slots/index.html' };
   function urlOf(slug) { return catalogUrls[slug] || 'games/' + slug + '/'; }
+  function playerOf(slug) { return 'player.html?game=' + encodeURIComponent(slug); }
   function isAppSlug(slug) { return appSlugs.indexOf(slug) !== -1; }
   var controls = {
     'fractured-depths': 'Touch movement pad and turn-based actions',
@@ -177,7 +178,7 @@
     actions.className = 'game-actions';
     var play = document.createElement('a');
     play.className = 'btn hot';
-    play.href = urlOf(game[0]);
+    play.href = playerOf(game[0]);
     play.textContent = isApp ? 'Open app' : 'Play';
     play.setAttribute('aria-label', (isApp ? 'Open ' : 'Play ') + game[1]);
     var source = document.createElement('a');
@@ -264,7 +265,7 @@
     var candidates = cards.filter(function (card) { return !card.element.hidden && !isAppSlug(card.game[0]); });
     if (!candidates.length) { results.hidden = false; results.textContent = 'No playable games match these filters'; return; }
     var chosen = candidates[Math.floor(Math.random() * candidates.length)];
-    window.location.assign('https://spaceturismo.github.io/' + chosen.game[0] + '/');
+    window.location.assign(playerOf(chosen.game[0]));
   });
   document.getElementById('bug-form').addEventListener('submit', function (event) {
     event.preventDefault();
@@ -280,7 +281,7 @@
       if (!game) return;
       var item = document.createElement('li');
       var date = document.createElement('time'); date.dateTime = update.date; date.textContent = new Date(update.date + 'T12:00:00Z').toLocaleDateString();
-      var link = document.createElement('a'); link.href = 'https://spaceturismo.github.io/' + game[0] + '/'; link.textContent = game[1];
+      var link = document.createElement('a'); link.href = playerOf(game[0]); link.textContent = game[1];
       var text = document.createElement('span'); text.textContent = update.summary;
       item.appendChild(date); item.appendChild(link); item.appendChild(text); document.getElementById('recent-games').appendChild(item);
     });

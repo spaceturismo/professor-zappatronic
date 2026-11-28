@@ -1,5 +1,13 @@
 # Homepage Updates
 
+## Fullscreen And Game Zoom
+
+All 42 games and six apps now open through a same-origin player with browser fullscreen, 100-250% zoom, reset and a drag-to-pan mode for enlarged games. The four built-in minigames also have fullscreen and 100-200% zoom controls; Keypad's full-game link uses the shared player. Games retain their original files and same-origin browser saves. Direct links remain available in the readable catalog for browsers without JavaScript.
+
+Fullscreen requires a user tap. Browsers that reject the Fullscreen API use an expanded viewport fallback, which cannot remove browser chrome. A compact toolbar remains outside the game surface so it does not cover the game's HUD. Game-provided fullscreen controls remain independent. Zoom magnifies the whole game interface, not an individual game's internal camera; pan mode temporarily captures gestures and can be toggled off to resume play.
+
+Verified all 48 catalog entries plus Keypad load and zoom through the player. Tested fullscreen entry/exit, rejected-API fallback, zoom bounds, reset, drag panning, a zoomed game launch, nonblank canvas pixels and screenshots at phone/landscape/desktop sizes. Tested minigame fullscreen/zoom and preserved Circuit Pairs interaction. Wick and Cinder 2 can take a long time to initialize; fullscreen/zoom does not improve game performance or add touch gameplay to desktop-only titles.
+
 ## Completed Mobile Layout Audit
 
 Completed 177 browser checks across 59 surfaces at 360x844, 390x844 and 844x390 with touch emulation: all 42 games, six apps, the Deck Studio builder and duel, Keypad, seven homepage views and the readable catalog. All checked pages returned HTTP 200 with no document-width overflow, uncaught JavaScript errors or failed script requests. Launch taps were exercised on 32 games; ten games received initial-layout coverage only. Full campaigns, every control, physical-device performance and third-party media are not certified.
