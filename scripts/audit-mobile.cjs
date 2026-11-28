@@ -87,7 +87,7 @@ async function inspect(page) {
     await Promise.all(Array.from({ length: Number(process.env.MOBILE_AUDIT_WORKERS || 1) }, async () => {
       while (cursor < jobs.length) {
         const { target, width } = jobs[cursor++];
-        const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+        const context = await browser.newContext({ viewport: { width, height: width > 600 ? 390 : 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
         const page = await context.newPage();
         const errors = [];
         const failed = [];
@@ -104,6 +104,16 @@ async function inspect(page) {
           const response = await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
           record.status = response?.status();
           await page.waitForFunction(() => !Array.from(document.querySelectorAll('button')).some(button => button.disabled && /loading|building|preparing/i.test(button.innerText)), { timeout: 30000 }).catch(() => {});
+          if (target.slug === 'Pixel_Omniverse') {
+            const guest = page.getByRole('button', { name: 'Continue as guest', exact: true });
+            await guest.tap({ timeout: 10000 });
+            const hubPlay = page.locator('#pf3dHub .hdim:visible').first();
+            await hubPlay.tap({ timeout: 10000 });
+          }
+          if (target.slug === 'rift-racer-3d') {
+            const skip = page.getByRole('button', { name: /SKIP/ });
+            if (await skip.isVisible()) await skip.tap();
+          }
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
           record.initial = await inspect(page);
           const content = await page.content();
@@ -113,7 +123,7 @@ async function inspect(page) {
           const specificLaunch = {
             'deck-builder': /DECK BUILDER/,
             'deck-duel': /Skip This/,
-            'Pixel_Omniverse': /^(PLAY|START|ENTER).*$/i,
+            'Pixel_Omniverse': /^Play →$/,
             'heartbox-dodge-3d-expanded': /^(start|play|begin).*$/i,
             'arena-clash': /^(start|play|fight).*$/i,
             'rift-racer-3d': /^QUICK RACE$/,
@@ -139,9 +149,11 @@ async function inspect(page) {
             'nimbo-s-rainbow-garden': /^Let's go!$/,
             'wumble-and-tink': /^Start the hunt$/,
             'pitch-slots': /^No thanks$/,
-            'beat-painter': /^Play$/
+            'beat-painter': /Play/,
+            'fractured-depths': /^Forge your hero$/,
+            'skybound-drift': /^Explore$/
           };
-          const launch = page.getByRole('button', { name: specificLaunch[target.slug] || /^(start|play|begin|enter|start game|play game|new game|enter the lab|begin adventure|start adventure)$/i }).first();
+          const launch = target.slug === 'Pixel_Omniverse' ? page.locator('#playBtn') : page.locator('button:visible').filter({ hasText: specificLaunch[target.slug] || /^(start|play|begin|enter|start game|play game|new game|enter the lab|begin adventure|start adventure)$/i }).first();
           if (await launch.isVisible().catch(() => false)) {
             record.launchButton = await launch.innerText();
             await launch.tap({ timeout: 4000 });
@@ -167,7 +179,22 @@ async function inspect(page) {
               await page.screenshot({ path: path.join(output, target.slug + '-' + width + '-editor.png'), timeout: 12000 });
             }
           }
-          if (!record.started && ['trickshot-tapes', 'vengeful-pendulum', 'vacancy-case-file-2', 'last-frame-night-shift'].includes(target.slug)) {
+          if (['vacancy-case-file-2', 'last-frame-night-shift'].includes(target.slug)) {
+            const point = await page.evaluate(slug => ({
+              x: OX + (slug === 'vacancy-case-file-2' ? 244 : 250) * S,
+              y: OY + (slug === 'vacancy-case-file-2' ? 315 : 298) * S
+            }), target.slug);
+            await page.touchscreen.tap(point.x, point.y);
+            await page.waitForFunction(() => scene === 'intro', { timeout: 10000 });
+            await page.waitForFunction(() => sceneT > 0.6, { timeout: 10000 });
+            await page.touchscreen.tap(width / 2, (width > 600 ? 390 : 844) / 2);
+            if (target.slug === 'vacancy-case-file-2') await page.touchscreen.tap(width / 2, (width > 600 ? 390 : 844) / 2);
+            await page.waitForFunction(() => scene === 'play', { timeout: 10000 });
+            record.started = await inspect(page);
+            record.keyboardRequired = true;
+            await page.screenshot({ path: path.join(output, target.slug + '-' + width + '-started.png'), timeout: 12000 });
+          }
+          if (!record.started && ['trickshot-tapes', 'vengeful-pendulum'].includes(target.slug)) {
             const canvas = page.locator('canvas').first();
             if (await canvas.isVisible()) {
               await canvas.tap({ timeout: 4000 });

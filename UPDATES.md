@@ -1,5 +1,11 @@
 # Homepage Updates
 
+## Completed Mobile Layout Audit
+
+Completed 177 browser checks across 59 surfaces at 360x844, 390x844 and 844x390 with touch emulation: all 42 games, six apps, the Deck Studio builder and duel, Keypad, seven homepage views and the readable catalog. All checked pages returned HTTP 200 with no document-width overflow, uncaught JavaScript errors or failed script requests. Launch taps were exercised on 32 games; ten games received initial-layout coverage only. Full campaigns, every control, physical-device performance and third-party media are not certified.
+
+Vacancy - Case File 2 and Last Frame - Night Shift are now correctly labeled Desktop only because their gameplay needs keyboard and mouse. A touchable menu does not make a game phone-playable. The full coverage matrix and remaining limitations are in [MOBILE-AUDIT.md](MOBILE-AUDIT.md).
+
 ## New Mobile Games
 
 Added Fractured Depths and Skybound Drift from the two newest November 27 HTML downloads. Both are hosted under games/ and included in the Mobile-friendly filter, with actual screenshots. Verified loading at 360px and 390px without page overflow or runtime errors, plus touch hero creation and exploration launch. Skybound Drift recommends landscape orientation. Catalog totals: 42 games, six apps and four minigames.

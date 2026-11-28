@@ -73,7 +73,7 @@
     }
   } catch (error) { ratingsPersist = false; }
   var mobileFriendly = ['freddles-after-dark','orb-runner','math-meadow','dusk-dojo-pixel-fighter','rift-racer-3d','nimbo-s-rainbow-garden','wumble-and-tink','wick-and-cinder','wick-and-cinder-2','the-beyond-files-1-the-girl-in-the-4th-dimension','fractured-depths','skybound-drift'];
-  var desktopOnly = ['arena-clash','silent-vault-3d-heist','wizard-academy-3d','the-beyond-files-4-the-workshop','vengeful-pendulum'];
+  var desktopOnly = ['arena-clash','silent-vault-3d-heist','wizard-academy-3d','the-beyond-files-4-the-workshop','vengeful-pendulum','vacancy-case-file-2','last-frame-night-shift'];
   function mobileOf(slug) {
     return mobileFriendly.indexOf(slug) !== -1 ? 'friendly' : desktopOnly.indexOf(slug) !== -1 ? 'desktop' : 'unknown';
   }
