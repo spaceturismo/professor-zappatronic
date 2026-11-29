@@ -1,5 +1,15 @@
 # Homepage Updates
 
+## Creator Hub Checklist
+
+Added the owner's About story: the lab began as a social-media homepage, then grew to include music and games. Confirmed all games are free and following/sharing is the support option. About & Channels is explicit in the menu. TikTok Beats now belongs only to Music, not Latest drops. Removed visitor-facing JSON links while retaining the data feed for the player and metadata. Readable listings now have one launch link: direct without JavaScript, enhanced to the fullscreen player with JavaScript.
+
+Replaced the permanent Now loading label, added profile-storage context, described Circuit Pairs and Keypad, and clarified the shared Google contact form and data handling. Existing screenshots, search/filters, featured picks and real media embeds were retained. Pixel Omniverse's brawler received a full touch-driven match launch, post-countdown movement hold/release and attack checks at 390x844 and 844x390. Its Mobile-friendly label includes a brawler-only verification qualifier; other modes and physical-device performance remain unverified. See [CLAUDE-CHECKLIST.md](CLAUDE-CHECKLIST.md). The owner approved publication after reviewing the changes and supplying the final About wording.
+
+## Distinct Game Titles
+
+Renamed six catalog titles to distinguish their mechanics: Wick and Cinder 3 becomes Wick and Cinder: Sparkflight 3D; Wick and Cinder III becomes Wick and Cinder: Twinflame Tactics; Worldsmith becomes Worldsmith: Kingdoms; Worldsmith Globe becomes Worldsmith: Planetfall Survival; WorldWalker becomes WorldWalker: Planet Explorer; Walker becomes Walker: Open Roads. Old titles remain searchable. Catalog cards, bug-report choices, readable listings, metadata and player headings use the new titles. Slugs, game URLs, original in-game title screens, ratings and saved progress are unchanged.
+
 ## Fullscreen And Game Zoom
 
 All 42 games and six apps now open through a same-origin player with browser fullscreen, 100-250% zoom, reset and a drag-to-pan mode for enlarged games. The four built-in minigames also have fullscreen and 100-200% zoom controls; Keypad's full-game link uses the shared player. Games retain their original files and same-origin browser saves. Direct links remain available in the readable catalog for browsers without JavaScript.

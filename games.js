@@ -21,22 +21,22 @@
     ['hollow-pines-night-watch', 'Hollow Pines - Night Watch'],
     ['last-frame-night-shift', 'Last Frame - Night Shift'],
     ['photon-arena', 'Photon Arena'],
-    ['worldsmith-globe', 'Worldsmith Globe'],
+    ['worldsmith-globe', 'Worldsmith: Planetfall Survival'],
     ['the-beyond-files-4-the-workshop', 'The Beyond Files 4 - The Workshop'],
     ['the-beyond-files-3-blackout-ward', 'The Beyond Files 3 - Blackout Ward'],
     ['the-beyond-files-2-randy', 'The Beyond Files 2 - Randy'],
     ['the-beyond-files-1-the-girl-in-the-4th-dimension', 'The Beyond Files 1 - The Girl in the 4th Dimension'],
     ['ankle-breakers', 'Ankle Breakers'],
     ['wren-folded', 'Wren, Folded'],
-    ['walker', 'Walker'],
-    ['wick-and-cinder-3', 'Wick and Cinder 3'],
+    ['walker', 'Walker: Open Roads'],
+    ['wick-and-cinder-3', 'Wick and Cinder: Sparkflight 3D'],
     ['wick-and-cinder-saga', 'Wick and Cinder Saga'],
     ['juke-hour', 'Juke Hour'],
     ['vengeful-pendulum', 'Vengeful Pendulum'],
-    ['worldwalker', 'WorldWalker'],
-    ['worldsmith', 'Worldsmith'],
+    ['worldwalker', 'WorldWalker: Planet Explorer'],
+    ['worldsmith', 'Worldsmith: Kingdoms'],
     ['trickshot-tapes', 'Trickshot Tapes'],
-    ['wick-and-cinder-iii', 'Wick and Cinder III'],
+    ['wick-and-cinder-iii', 'Wick and Cinder: Twinflame Tactics'],
     ['wick-and-cinder-2', 'Wick and Cinder 2'],
     ['wick-and-cinder', 'Wick and Cinder'],
     ['total-mayhem', 'Total Mayhem'],
@@ -60,6 +60,14 @@
   var results = document.getElementById('game-results');
   var bugGame = document.getElementById('bug-game');
   var cards = [];
+  var previousTitles = {
+    'worldsmith-globe': 'Worldsmith Globe',
+    'walker': 'Walker',
+    'wick-and-cinder-3': 'Wick and Cinder 3',
+    'worldwalker': 'WorldWalker',
+    'worldsmith': 'Worldsmith',
+    'wick-and-cinder-iii': 'Wick and Cinder III'
+  };
   var ratingKey = window.zappatronicProfiles ? window.zappatronicProfiles.ratingKey : 'zappatronic-game-ratings-v1';
   var ratings = Object.create(null);
   var ratingsPersist = true;
@@ -72,7 +80,7 @@
       });
     }
   } catch (error) { ratingsPersist = false; }
-  var mobileFriendly = ['freddles-after-dark','orb-runner','math-meadow','dusk-dojo-pixel-fighter','rift-racer-3d','nimbo-s-rainbow-garden','wumble-and-tink','wick-and-cinder','wick-and-cinder-2','the-beyond-files-1-the-girl-in-the-4th-dimension','fractured-depths','skybound-drift'];
+  var mobileFriendly = ['Pixel_Omniverse','freddles-after-dark','orb-runner','math-meadow','dusk-dojo-pixel-fighter','rift-racer-3d','nimbo-s-rainbow-garden','wumble-and-tink','wick-and-cinder','wick-and-cinder-2','the-beyond-files-1-the-girl-in-the-4th-dimension','fractured-depths','skybound-drift'];
   var desktopOnly = ['arena-clash','silent-vault-3d-heist','wizard-academy-3d','the-beyond-files-4-the-workshop','vengeful-pendulum','vacancy-case-file-2','last-frame-night-shift'];
   function mobileOf(slug) {
     return mobileFriendly.indexOf(slug) !== -1 ? 'friendly' : desktopOnly.indexOf(slug) !== -1 ? 'desktop' : 'unknown';
@@ -108,6 +116,7 @@
   function playerOf(slug) { return 'player.html?game=' + encodeURIComponent(slug); }
   function isAppSlug(slug) { return appSlugs.indexOf(slug) !== -1; }
   var controls = {
+    'Pixel_Omniverse': 'Touch brawler tested, landscape recommended, other modes not verified',
     'fractured-depths': 'Touch movement pad and turn-based actions',
     'skybound-drift': 'Touch controls with adjustable layout',
     'orb-runner': 'Mouse, touch or arrow keys',
@@ -235,7 +244,8 @@
       return (ratings[second.game[0]] || 0) - (ratings[first.game[0]] || 0) || first.index - second.index;
     }).forEach(function (card, rank) {
       (rank < 3 ? featured : more).appendChild(card.element);
-      var match = (!query || card.game[1].toLowerCase().indexOf(query) !== -1) && (!genreSelect.value || card.genre === genreSelect.value) && (!mobileSelect.value || card.mobile === mobileSelect.value);
+      var searchableTitle = (card.game[1] + ' ' + (previousTitles[card.game[0]] || '')).toLowerCase();
+      var match = (!query || searchableTitle.indexOf(query) !== -1) && (!genreSelect.value || card.genre === genreSelect.value) && (!mobileSelect.value || card.mobile === mobileSelect.value);
       card.element.hidden = !match;
       if (match) count++;
     });

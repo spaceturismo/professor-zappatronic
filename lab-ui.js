@@ -4,7 +4,7 @@
     games: ['games', 'apps'],
     music: ['music', 'tiktok-beats'],
     minigames: ['minigames'],
-    'latest-drops': ['latest-drops', 'tiktok-beats'],
+    'latest-drops': ['latest-drops'],
     bio: ['bio', 'channels'],
     feedback: ['business', 'feedback']
   };
