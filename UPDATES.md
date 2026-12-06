@@ -1,5 +1,13 @@
 # Homepage Updates
 
+## Text-Only Review Follow-Up
+
+Moved the closed Browser Profiles dialog below main content, leaving its header opener and behavior unchanged. Generated game and app fallback listings now include actual screenshots, and the homepage's no-JavaScript Apps section contains all six app entries rather than only a catalog link. Added YouTube, TikTok and contact-form footer links. Verified Watch the channel reveals and scrolls to Channels. Existing interactive thumbnails, filters, six app cards, Music-only TikTok view and the correctly placed Quick challenges label were retained. Keypad has one clickable full-game link plus its embedded game, not two launch links.
+
+Completed the additional phone checks at 360x844, 390x844 and 844x390. Heartbox's cutscene was above its touch layer; dialogue taps now reach it, with movement buttons hidden during dialogue. Its potion targets and status panels no longer cover touch actions. Photon's apparent hidden-control failure was a launch-timing/visibility-check issue, not missing touch support. Its touch actions now use a compact grid with separate tutorial and status space. Desktop layouts are unchanged.
+
+Both games now have Mobile-friendly labels with explicit opening-gameplay/training-only qualifiers and landscape recommendations. `node scripts/check-phone-games.cjs` checks touch launch, Heartbox dialogue advancement, held movement input, camera gestures, action taps, runtime errors, page overflow and visible HUD/control bounds across all six game/viewport combinations. Screenshots were visually inspected. Full campaigns, other Photon modes and physical iOS/Android performance remain unverified. The owner approved publication on December 6, 2026.
+
 ## Creator Hub Checklist
 
 Added the owner's About story: the lab began as a social-media homepage, then grew to include music and games. Confirmed all games are free and following/sharing is the support option. About & Channels is explicit in the menu. TikTok Beats now belongs only to Music, not Latest drops. Removed visitor-facing JSON links while retaining the data feed for the player and metadata. Readable listings now have one launch link: direct without JavaScript, enhanced to the fullscreen player with JavaScript.

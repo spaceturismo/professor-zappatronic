@@ -44,7 +44,7 @@ function escape(value) {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 }
 function renderListing(entries) {
-  return entries.map(game => '<article><h3><a href="' + escape(game.url) + '" data-player="player.html?game=' + encodeURIComponent(game.slug) + '">' + escape(game.name) + '</a></h3><p>' + escape(game.description) + '</p><p>' + escape(game.genre) + ' | ' + escape({friendly:'Mobile-friendly',desktop:'Desktop only',unknown:'Mobile support not verified'}[game.mobileSupport]) + '</p></article>').join('\n');
+  return entries.map(game => '<article><img src="images/games/' + escape(game.slug) + '.jpg" alt="' + escape(game.name) + ' preview" width="960" height="600" loading="lazy" style="display:block;width:100%;max-width:480px;height:auto"><h3><a href="' + escape(game.url) + '" data-player="player.html?game=' + encodeURIComponent(game.slug) + '">' + escape(game.name) + '</a></h3><p>' + escape(game.description) + '</p><p>' + escape(game.genre) + ' | ' + escape({friendly:'Mobile-friendly',desktop:'Desktop only',unknown:'Mobile support not verified'}[game.mobileSupport]) + '</p></article>').join('\n');
 }
 const listing = renderListing(playable);
 const appListing = renderListing(apps);
@@ -56,6 +56,7 @@ assert(html.includes('<!-- readable-catalog:start -->'));
 assert(html.includes('<!-- catalog-schema:start -->'));
 html = html.replace(/<!-- readable-catalog:start -->[\s\S]*?<!-- readable-catalog:end -->/, () => fallback);
 html = html.replace(/<!-- catalog-schema:start -->[\s\S]*?<!-- catalog-schema:end -->/, () => metadata);
+html = html.replace(/<noscript><p><a href="catalog.html#apps">Browse HTML apps<\/a><\/p><\/noscript>|<!-- readable-apps:start -->[\s\S]*?<!-- readable-apps:end -->/, () => '<!-- readable-apps:start -->\n<noscript>' + appListing + '</noscript>\n<!-- readable-apps:end -->');
 fs.writeFileSync(path.join(root, 'index.html'), html);
 const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Professor Zappatronic Catalog</title><link rel="alternate" type="application/json" href="catalog.json"><style>body{font:18px Georgia,serif;max-width:900px;margin:auto;padding:24px;color:#21151a;background:#fafafa}article{border-bottom:1px solid #ccc;padding:12px 0}a{color:#a0152c}h3{font-size:22px}</style></head><body><header><h1>Professor Zappatronic</h1><a href="index.html">Homepage</a> | <a href="catalog.json">JSON catalog</a></header><main><h2>Games</h2>' + listing + '<h2>Minigames</h2>' + minigames.map(game => '<article><h3><a href="' + escape(game.url) + '">' + escape(game.name) + '</a></h3><p>' + escape(game.mechanic) + '</p></article>').join('') + '<h2>Latest YouTube drops</h2>' + youtube.map(video => '<article><h3><a href="https://www.youtube.com/watch?v=' + escape(video.id) + '">' + escape(video.title) + '</a></h3><time datetime="' + escape(video.published) + '">' + escape(video.published.slice(0, 10)) + '</time></article>').join('') + '</main><footer><a href="mailto:' + data.email + '">' + data.email + '</a></footer></body></html>';
 const contactDocument = document.replace(/<footer>[\s\S]*?<\/footer>/, () => '<footer><a href="' + data.contactForm + '">Contact form</a></footer>');

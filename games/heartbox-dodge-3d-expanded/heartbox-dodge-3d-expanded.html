@@ -10178,6 +10178,22 @@ ENEMY_DEFS.unfaced.check = '* THE UNFACED - ATK 99  DEF 1  HP 46\n* A blank face
   #xMapBar{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:none;justify-content:center;gap:10px;pointer-events:none}
   #xMapBar .xB{position:static;width:56px;height:56px;border-radius:12px}
   #xRot{position:absolute;left:0;right:0;top:46%;text-align:center;font:13px monospace;color:#ffcc66;display:none;pointer-events:none}`;
+  st.textContent += `
+  #instructions{display:none!important}
+  #hud{font-size:11px;gap:10px;padding:4px 8px;max-width:calc(100% - 100px)}
+  #bossLabel{top:42px;font-size:11px;padding:4px 8px;white-space:nowrap}
+  #bossVitals{top:70px!important;left:12px!important;transform:none!important;width:210px!important}
+  #soulModeLabel{top:112px}#curseLabel{top:146px}
+  #msg{bottom:160px;font-size:11px;line-height:1.4;width:calc(100% - 360px)}
+  #xPotBar button{min-height:44px;min-width:44px}
+  @media(max-width:600px){
+    #bossLabel{top:56px}#bossVitals{top:84px!important}
+    #dashBar,#wingsBar{width:140px}
+    #xPotBar{top:180px!important;bottom:auto!important}
+    #msg{bottom:270px!important;width:92%}
+    #wingsLabel{bottom:230px!important}#wingsBar{bottom:212px!important}
+    #dashLabel{bottom:194px!important}#dashBar{bottom:180px!important}
+  }`;
   document.head.appendChild(st);
   const root = document.createElement('div'); root.id = 'xTouch';
   root.innerHTML = '<div id="xLook"></div><div id="xStick"><div id="xKnob"></div></div>' +
@@ -10221,9 +10237,12 @@ ENEMY_DEFS.unfaced.check = '* THE UNFACED - ATK 99  DEF 1  HP 46\n* A blank face
   const portrait = () => window.innerHeight > window.innerWidth;
   setInterval(() => {
     const play = (appState === 'playing' || appState === 'overworld' || appState === 'cutscene') && !paused, nav = appState === 'worldmap' || appState === 'intro';
+    const talking = play && getComputedStyle(document.getElementById('cutsceneScreen')).display !== 'none';
+    root.style.zIndex = talking ? '41' : '7';
     root.style.display = (play || nav) ? 'block' : 'none';
-    ['xStick', 'xJump', 'xDash', 'xAct', 'xPause'].forEach(id => { $(id).style.display = play ? '' : 'none'; });
+    ['xStick', 'xJump', 'xDash', 'xAct', 'xPause'].forEach(id => { $(id).style.display = play && !talking ? '' : 'none'; });
     $('xLook').style.display = play ? '' : 'none';
+    $('xLook').style.left = talking ? '0' : '42%';
     $('xMapBar').style.display = nav ? 'flex' : 'none';
     $('xRot').style.display = (play && portrait()) ? 'block' : 'none';
     if (!play && !nav) { stickEnd(); lookEnd(); }

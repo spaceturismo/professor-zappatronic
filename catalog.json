@@ -32,8 +32,8 @@
       "name": "Heartbox Dodge 3D Expanded",
       "description": "Dodge dangerous attacks in three dimensions and face challenging boss battles.",
       "genre": "Action",
-      "mobileSupport": "unknown",
-      "controls": null,
+      "mobileSupport": "friendly",
+      "controls": "Touch opening dialogue and combat controls tested, landscape recommended, full campaign not verified",
       "threeDimensional": true,
       "url": "https://zappatronic.com/games/heartbox-dodge-3d-expanded/",
       "image": "https://zappatronic.com/images/games/heartbox-dodge-3d-expanded.jpg"
@@ -197,8 +197,8 @@
       "name": "Photon Arena",
       "description": "Battle through an arena with energy management, gadgets and a shrinking safe zone.",
       "genre": "Action",
-      "mobileSupport": "unknown",
-      "controls": null,
+      "mobileSupport": "friendly",
+      "controls": "Touch training controls tested, landscape recommended, other modes not verified",
       "threeDimensional": true,
       "url": "https://zappatronic.com/games/photon-arena/",
       "image": "https://zappatronic.com/images/games/photon-arena.jpg"

@@ -80,7 +80,7 @@
       });
     }
   } catch (error) { ratingsPersist = false; }
-  var mobileFriendly = ['Pixel_Omniverse','freddles-after-dark','orb-runner','math-meadow','dusk-dojo-pixel-fighter','rift-racer-3d','nimbo-s-rainbow-garden','wumble-and-tink','wick-and-cinder','wick-and-cinder-2','the-beyond-files-1-the-girl-in-the-4th-dimension','fractured-depths','skybound-drift'];
+  var mobileFriendly = ['Pixel_Omniverse','freddles-after-dark','heartbox-dodge-3d-expanded','photon-arena','orb-runner','math-meadow','dusk-dojo-pixel-fighter','rift-racer-3d','nimbo-s-rainbow-garden','wumble-and-tink','wick-and-cinder','wick-and-cinder-2','the-beyond-files-1-the-girl-in-the-4th-dimension','fractured-depths','skybound-drift'];
   var desktopOnly = ['arena-clash','silent-vault-3d-heist','wizard-academy-3d','the-beyond-files-4-the-workshop','vengeful-pendulum','vacancy-case-file-2','last-frame-night-shift'];
   function mobileOf(slug) {
     return mobileFriendly.indexOf(slug) !== -1 ? 'friendly' : desktopOnly.indexOf(slug) !== -1 ? 'desktop' : 'unknown';
@@ -117,6 +117,8 @@
   function isAppSlug(slug) { return appSlugs.indexOf(slug) !== -1; }
   var controls = {
     'Pixel_Omniverse': 'Touch brawler tested, landscape recommended, other modes not verified',
+    'heartbox-dodge-3d-expanded': 'Touch opening dialogue and combat controls tested, landscape recommended, full campaign not verified',
+    'photon-arena': 'Touch training controls tested, landscape recommended, other modes not verified',
     'fractured-depths': 'Touch movement pad and turn-based actions',
     'skybound-drift': 'Touch controls with adjustable layout',
     'orb-runner': 'Mouse, touch or arrow keys',

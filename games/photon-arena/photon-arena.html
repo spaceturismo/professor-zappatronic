@@ -301,6 +301,35 @@ body.buildmode #bdBtn,body.buildmode #pcBtn{display:flex}
 .rrow button:disabled{background:transparent;color:var(--dim);border:1px solid var(--line);cursor:default}
 button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#feed li{animation:none}#cross{transition:none}#pops li{animation:none}}
+@media(pointer:coarse){
+  #touch .tbtn{width:52px;height:52px;transform:none;font-size:10px}
+  #fireBtn{right:12px;bottom:12px}
+  #jumpBtn{right:72px;bottom:12px}
+  #slideBtn{right:132px;bottom:12px}
+  #dashBtn{right:72px;bottom:72px}
+  #swapBtn{right:12px;bottom:72px}
+  #eqBtn{right:132px;bottom:72px}
+  #abBtn{right:12px;bottom:132px}
+  #ultBtn{right:72px;bottom:132px}
+  #grBtn{right:132px;bottom:132px}
+  #bdBtn{right:12px;bottom:192px}
+  #pcBtn{right:72px;bottom:192px}
+  #gadHud{left:12px;bottom:132px;width:calc(100% - 212px);max-width:340px;font-size:10px;overflow-wrap:anywhere}
+  #hud .bl{left:12px;transform:none;width:calc(100% - 212px);max-width:340px;bottom:12px}
+  #hint{left:12px;transform:none;width:calc(100% - 212px);bottom:118px}
+  #tutBox{left:12px!important;right:auto!important;transform:none!important;box-sizing:border-box;width:calc(100% - 212px)!important;bottom:170px!important}
+  #tutT{font-size:12px!important}
+  #feed{max-width:calc(100vw - 150px)}
+  #feed li:not(:first-child){display:none}
+  #wrow{flex-wrap:wrap;overflow-wrap:anywhere}
+  #aura{display:none}
+}
+@media(pointer:coarse) and (max-width:600px){
+  #radar{width:88px;height:88px}
+  #tutBox{width:calc(100% - 24px)!important;top:170px!important;bottom:auto!important}
+  #hint{bottom:260px}
+  #wrow{font-size:10px}
+}
 </style>
 
 <div id="stage"></div>

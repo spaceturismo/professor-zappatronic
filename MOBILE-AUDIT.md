@@ -12,6 +12,10 @@ This is a layout and startup audit, not a blanket mobile acceptance certificate.
 
 ## Game Coverage
 
+### Subsequent Touch Follow-Up
+
+The table below records the original November 27 audit, not current catalog labels. A subsequent focused check covered Heartbox and Photon at 360x844, 390x844 and 844x390, including touch launch, held joystick input, camera gestures and action taps. Heartbox dialogue interception and overlapping HUD/potion controls were repaired; Photon received a compact touch-action grid and separated tutorial/status layout. All six combinations passed runtime-error, viewport-width and HUD/control-bounds assertions, with screenshots inspected. Both catalog entries now carry Mobile-friendly labels qualified to Heartbox's opening gameplay and Photon's training controls. Full campaigns, other modes and physical-device performance are not certified. Run `node scripts/check-phone-games.cjs` against the local preview to repeat these checks.
+
 Every row passed the three viewport layout/startup checks. Support labels come from confirmed controls, not the mere presence of pointer handlers.
 
 | Game | Catalog Support | Additional Tap Check |
