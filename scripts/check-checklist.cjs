@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'C:/Users/zavie/AppData/Local/Temp/zap-image-tools/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.CHECKLIST_BASE || 'http://127.0.0.1:8801';
 
 (async () => {

@@ -7,12 +7,14 @@
   <link rel="icon" type="image/svg+xml" href="images/lightning-bolt.svg">
   <link rel="stylesheet" href="player.css">
   <script src="player.js" defer></script>
+  <script src="controller.js" defer></script>
 </head>
 <body>
   <main id="player">
     <header id="toolbar">
       <a class="tool" href="./#games" aria-label="Back to catalog" title="Back to catalog"><svg aria-hidden="true"><use href="#arrow-left"/></svg></a>
       <h1 id="title">Game Player</h1>
+      <button class="tool" id="controller" type="button" aria-label="Controller gameplay" title="Controller gameplay (View/Select toggles toolbar). Heartbox: left stick move, right stick look, A jump, B dash, X interact, Y dialogue, Start pause." aria-pressed="false"><svg aria-hidden="true"><use href="#gamepad"/></svg></button>
       <button class="tool" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true"><use href="#zoom-out-icon"/></svg></button>
       <button id="zoom-reset" type="button" aria-label="Reset zoom" title="Reset zoom">100%</button>
       <button class="tool" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true"><use href="#zoom-in-icon"/></svg></button>
@@ -24,6 +26,7 @@
     <p id="status" role="status" hidden></p>
   </main>
   <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="gamepad" viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01M6 5h12a3 3 0 0 1 3 3l1 10a2 2 0 0 1-3.4 1.4L16 17H8l-2.6 2.4A2 2 0 0 1 2 18L3 8a3 3 0 0 1 3-3Z"/></symbol>
     <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M5 12h14"/></symbol>
     <symbol id="zoom-in-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></symbol>
     <symbol id="zoom-out-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></symbol>

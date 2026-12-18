@@ -1,0 +1,1 @@
+module.exports = results => results.filter(record => record.status !== 200 || record.checkError || record.errors.length || record.failed.length || [record.initial, record.started, record.editor, record.duel].some(screen => screen?.overflow));

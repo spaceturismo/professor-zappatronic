@@ -1,0 +1,13 @@
+{
+  "name": "professor-zappatronic",
+  "private": true,
+  "scripts": {
+    "test:controller": "node scripts/check-controller.cjs",
+    "test:checklist": "node scripts/check-checklist.cjs",
+    "test:phone": "node scripts/check-phone-games.cjs",
+    "test:mobile": "node scripts/audit-mobile.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}

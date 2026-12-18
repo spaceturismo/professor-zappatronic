@@ -1,5 +1,9 @@
 # Homepage Updates
 
+## Controller And Review Fixes
+
+Controller navigation now activates checkboxes and radio buttons, edits dropdown selections, and respects actual focus. The player preserves the selected input mode while its frame loads. Photon keeps its native controller menus and gameplay without duplicate adapter activation. Browser checks cover form controls, Heartbox menu launch, mapped input, disconnect release and responsive toolbar layout. Tests now use a locked repository-local Playwright dependency; the mobile audit returns a failure status when checks fail. Physical controllers, console browsers and full campaigns remain unverified. The owner approved publication of all pending changes on December 18, 2026.
+
 ## Text-Only Review Follow-Up
 
 Moved the closed Browser Profiles dialog below main content, leaving its header opener and behavior unchanged. Generated game and app fallback listings now include actual screenshots, and the homepage's no-JavaScript Apps section contains all six app entries rather than only a catalog link. Added YouTube, TikTok and contact-form footer links. Verified Watch the channel reveals and scrolls to Channels. Existing interactive thumbnails, filters, six app cards, Music-only TikTok view and the correctly placed Quick challenges label were retained. Keypad has one clickable full-game link plus its embedded game, not two launch links.

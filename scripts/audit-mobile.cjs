@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'C:/Users/zavie/AppData/Local/Temp/zap-image-tools/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const root = path.resolve(__dirname, '..');
 const output = process.env.MOBILE_AUDIT_OUTPUT || path.join(process.env.TEMP, 'zappatronic-mobile-audit');
@@ -103,7 +103,7 @@ async function inspect(page) {
         try {
           const response = await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
           record.status = response?.status();
-          await page.waitForFunction(() => !Array.from(document.querySelectorAll('button')).some(button => button.disabled && /loading|building|preparing/i.test(button.innerText)), { timeout: 30000 }).catch(() => {});
+          await page.waitForFunction(() => !Array.from(document.querySelectorAll('button')).some(button => button.disabled && /loading|building|preparing/i.test(button.innerText)), null, { timeout: 30000 }).catch(() => {});
           if (target.slug === 'Pixel_Omniverse') {
             const guest = page.getByRole('button', { name: 'Continue as guest', exact: true });
             await guest.tap({ timeout: 10000 });
@@ -185,11 +185,11 @@ async function inspect(page) {
               y: OY + (slug === 'vacancy-case-file-2' ? 315 : 298) * S
             }), target.slug);
             await page.touchscreen.tap(point.x, point.y);
-            await page.waitForFunction(() => scene === 'intro', { timeout: 10000 });
-            await page.waitForFunction(() => sceneT > 0.6, { timeout: 10000 });
+            await page.waitForFunction(() => scene === 'intro', null, { timeout: 10000 });
+            await page.waitForFunction(() => sceneT > 0.6, null, { timeout: 10000 });
             await page.touchscreen.tap(width / 2, (width > 600 ? 390 : 844) / 2);
             if (target.slug === 'vacancy-case-file-2') await page.touchscreen.tap(width / 2, (width > 600 ? 390 : 844) / 2);
-            await page.waitForFunction(() => scene === 'play', { timeout: 10000 });
+            await page.waitForFunction(() => scene === 'play', null, { timeout: 10000 });
             record.started = await inspect(page);
             record.keyboardRequired = true;
             await page.screenshot({ path: path.join(output, target.slug + '-' + width + '-started.png'), timeout: 12000 });
@@ -210,5 +210,10 @@ async function inspect(page) {
       }
     }));
     console.log('Audit saved to ' + output + ': ' + results.length + ' checks.');
+    const failures = require('./audit-results.cjs')(results);
+    if (failures.length) {
+      console.error('Failed checks: ' + failures.map(record => record.slug + ' (' + record.width + ')').join(', '));
+      process.exitCode = 1;
+    }
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
