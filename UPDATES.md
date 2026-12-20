@@ -1,5 +1,9 @@
 # Homepage Updates
 
+## Diagnostics And Backup Tools
+
+Added local source analysis, checksum-verified source snapshots, safe restore into new directories, browser error catchers and configurable interaction/reload stress tests. Test-only frame probes record rejected promises, failed resources, CSP and WebGL events, DOM counts, heap readings and long tasks. Five diagnostic fixtures passed; source analysis reported no issues. The expanded integrated soak stalled and a retry encountered a closed browser, so extended stress stability remains unverified. These tools add no visitor telemetry or gameplay instrumentation. The owner approved publication on December 20, 2026. See TESTING.md for commands, storage guidance and limitations.
+
 ## Controller And Review Fixes
 
 Controller navigation now activates checkboxes and radio buttons, edits dropdown selections, and respects actual focus. The player preserves the selected input mode while its frame loads. Photon keeps its native controller menus and gameplay without duplicate adapter activation. Browser checks cover form controls, Heartbox menu launch, mapped input, disconnect release and responsive toolbar layout. Tests now use a locked repository-local Playwright dependency; the mobile audit returns a failure status when checks fail. Physical controllers, console browsers and full campaigns remain unverified. The owner approved publication of all pending changes on December 18, 2026.
