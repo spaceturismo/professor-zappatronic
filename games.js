@@ -57,6 +57,10 @@
   var search = document.getElementById('game-search');
   var genreSelect = document.getElementById('game-genre');
   var mobileSelect = document.getElementById('game-mobile');
+  var librarySelect = document.getElementById('game-library');
+  var controllerSelect = document.getElementById('game-controller');
+  var library = window.zappatronicLibrary;
+  var controllerLabels = { 'heartbox-dodge-3d-expanded': 'Controller: shared input paths tested, full campaign unverified', 'photon-arena': 'Controller: native menu activation tested, full gameplay unverified' };
   var results = document.getElementById('game-results');
   var bugGame = document.getElementById('bug-game');
   var cards = [];
@@ -161,6 +165,9 @@
     metadata.className = 'game-meta';
     metadata.textContent = genreOf(game[0]) + (threeDimensional.indexOf(game[0]) !== -1 ? ' | 3D' : '') + (game[0] === 'claude-in-claude-demo-mode' ? ' | Demo' : '') + (controls[game[0]] ? ' | ' + controls[game[0]] : '') + ' | ' + mobileLabel(game[0]);
     info.appendChild(metadata);
+    if (controllerLabels[game[0]]) {
+      var badge = document.createElement('span'); badge.className = 'game-meta'; badge.textContent = controllerLabels[game[0]]; info.appendChild(badge);
+    }
     var rating = document.createElement('fieldset'); rating.className = 'game-rating';
     var legend = document.createElement('legend'); legend.textContent = 'Your rating (this browser)'; rating.appendChild(legend);
     var stars = document.createElement('div'); stars.className = 'rating-stars';
@@ -198,6 +205,12 @@
     source.textContent = 'GitHub';
     source.setAttribute('aria-label', game[1] + ' on GitHub');
     actions.appendChild(play);
+    var favorite = document.createElement('button'); favorite.type = 'button'; favorite.className = 'rating-clear'; favorite.textContent = '\u2661';
+    favorite.setAttribute('aria-label', 'Favorite ' + game[1]); favorite.title = 'Favorite ' + game[1];
+    function updateFavorite() { favorite.setAttribute('aria-pressed', String(library.state.favorites.indexOf(game[0]) !== -1)); favorite.textContent = library.state.favorites.indexOf(game[0]) !== -1 ? '\u2665' : '\u2661'; }
+    updateFavorite();
+    favorite.addEventListener('click', function () { var saved = library.favorite(game[0]); updateFavorite(); filterGames(); if (!saved) { results.hidden = false; results.textContent = 'Favorite changed for this visit only; browser storage is unavailable.'; } });
+    actions.appendChild(favorite);
     actions.appendChild(source);
     var report = document.createElement('a');
     report.href = '#feedback'; report.textContent = 'Report bug';
@@ -238,25 +251,30 @@
   });
   function filterGames() {
     var query = search.value.trim().toLowerCase();
-    var filtering = !!(query || genreSelect.value || mobileSelect.value);
+    var filtering = !!(query || genreSelect.value || mobileSelect.value || librarySelect.value || controllerSelect.value);
     var count = 0;
     var focused = document.activeElement;
     cards.filter(function (card) { return !isAppSlug(card.game[0]); }).sort(function (first, second) {
+      if (librarySelect.value === 'recent') {
+        var firstPlay = library.state.recent.find(function (entry) { return entry.slug === first.game[0]; });
+        var secondPlay = library.state.recent.find(function (entry) { return entry.slug === second.game[0]; });
+        return (secondPlay ? secondPlay.time : 0) - (firstPlay ? firstPlay.time : 0) || first.index - second.index;
+      }
       if (first.index < 3 || second.index < 3) return first.index < 3 && second.index < 3 ? first.index - second.index : first.index < 3 ? -1 : 1;
       return (ratings[second.game[0]] || 0) - (ratings[first.game[0]] || 0) || first.index - second.index;
     }).forEach(function (card, rank) {
       (rank < 3 ? featured : more).appendChild(card.element);
       var searchableTitle = (card.game[1] + ' ' + (previousTitles[card.game[0]] || '')).toLowerCase();
-      var match = (!query || searchableTitle.indexOf(query) !== -1) && (!genreSelect.value || card.genre === genreSelect.value) && (!mobileSelect.value || card.mobile === mobileSelect.value);
+      var match = (!query || searchableTitle.indexOf(query) !== -1) && (!genreSelect.value || card.genre === genreSelect.value) && (!mobileSelect.value || card.mobile === mobileSelect.value) && (!controllerSelect.value || !!controllerLabels[card.game[0]]) && (!librarySelect.value || (librarySelect.value === 'favorites' ? library.state.favorites.indexOf(card.game[0]) !== -1 : library.state.recent.some(function (entry) { return entry.slug === card.game[0]; })));
       card.element.hidden = !match;
       if (match) count++;
     });
     series.forEach(function (group) {
       var members = cards.filter(function (card) { return card.game[0].indexOf(group.prefix) === 0; });
       members.sort(function (first, second) { return first.game[0].localeCompare(second.game[0], undefined, { numeric: true }); });
-      members.forEach(function (card) { group.chapters.appendChild(card.element); });
+      if (librarySelect.value !== 'recent') members.forEach(function (card) { group.chapters.appendChild(card.element); });
       var matches = members.filter(function (card) { return !card.element.hidden; }).length;
-      group.element.hidden = !matches;
+      group.element.hidden = !matches || librarySelect.value === 'recent';
       group.label.textContent = group.name + ' | ' + members.length + ' chapters';
       if (filtering) group.element.open = true;
       more.appendChild(group.element);
@@ -270,20 +288,45 @@
     results.textContent = count ? count + (count === 1 ? ' game found' : ' games found') : 'No games found';
     if (focused && focused !== document.body && document.contains(focused)) focused.focus({ preventScroll: true });
   }
-  search.addEventListener('input', filterGames);
-  genreSelect.addEventListener('change', filterGames);
-  mobileSelect.addEventListener('change', filterGames);
+  var filterControls = { search: search, genre: genreSelect, mobile: mobileSelect, collection: librarySelect, controller: controllerSelect };
+  function readFilters() {
+    var params = new URLSearchParams(location.search);
+    Object.keys(filterControls).forEach(function (key) { filterControls[key].value = params.get(key) || ''; });
+    filterGames();
+  }
+  function changedFilters() {
+    var url = new URL(location.href);
+    Object.keys(filterControls).forEach(function (key) { var value = filterControls[key].value; if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); });
+    history.replaceState(null, '', url);
+    filterGames();
+  }
+  search.addEventListener('input', changedFilters);
+  [genreSelect, mobileSelect, librarySelect, controllerSelect].forEach(function (control) { control.addEventListener('change', changedFilters); });
+  window.addEventListener('popstate', readFilters);
+  readFilters();
   document.getElementById('random-game').addEventListener('click', function () {
     var candidates = cards.filter(function (card) { return !card.element.hidden && !isAppSlug(card.game[0]); });
     if (!candidates.length) { results.hidden = false; results.textContent = 'No playable games match these filters'; return; }
     var chosen = candidates[Math.floor(Math.random() * candidates.length)];
     window.location.assign(playerOf(chosen.game[0]));
   });
+  function reportBody() {
+    var title = games.find(function (game) { return game[0] === bugGame.value; });
+    if (!title) return null;
+    return { title: title, body: 'Game or app: ' + title[1] + '\nURL: ' + new URL(urlOf(title[0]), location.href).href + '\n\nWhat happened:\n' + document.getElementById('bug-description').value.trim() + '\n\nDevice and browser: ' + document.getElementById('bug-device').value.trim() };
+  }
+  document.getElementById('bug-copy').addEventListener('click', async function () {
+    if (!document.getElementById('bug-form').reportValidity()) return;
+    var report = reportBody(); if (!report) return;
+    var fallback = document.getElementById('bug-copy-fallback');
+    fallback.hidden = true;
+    try { await navigator.clipboard.writeText(report.body); document.getElementById('bug-status').textContent = 'Report copied.'; }
+    catch (error) { fallback.value = report.body; fallback.hidden = false; fallback.focus(); fallback.select(); document.getElementById('bug-status').textContent = 'Clipboard unavailable. Select and copy the report below.'; }
+  });
   document.getElementById('bug-form').addEventListener('submit', function (event) {
     event.preventDefault();
-    var title = games.find(function (game) { return game[0] === bugGame.value; });
-    if (!title) return;
-    var body = 'Game or app: ' + title[1] + '\nURL: ' + urlOf(title[0]) + '\n\nWhat happened:\n' + document.getElementById('bug-description').value.trim() + '\n\nDevice and browser: ' + document.getElementById('bug-device').value.trim();
+    var report = reportBody(); if (!report) return;
+    var title = report.title; var body = report.body;
     window.location.href = 'mailto:professorzappatronic@gmail.com?subject=' + encodeURIComponent('Bug report: ' + title[1]) + '&body=' + encodeURIComponent(body);
     document.getElementById('bug-status').textContent = 'Report prepared for your email app. Send it there, or email professorzappatronic@gmail.com directly.';
   });

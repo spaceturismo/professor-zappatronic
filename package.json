@@ -2,6 +2,7 @@
   "name": "professor-zappatronic",
   "private": true,
   "scripts": {
+    "test:improvements": "node --test scripts/check-page-improvements.cjs",
     "diagnose": "node scripts/diagnostics.cjs analyze",
     "stress": "node scripts/diagnostics.cjs stress",
     "stress:extended": "node scripts/diagnostics.cjs stress --rounds 3 --workers 2 --cycles 3 --slugs orb-runner,photon-arena",

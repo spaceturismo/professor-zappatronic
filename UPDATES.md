@@ -1,5 +1,9 @@
 # Homepage Updates
 
+## Page Library And Media Improvements
+
+Added profile-scoped favorites and recently opened player visits, shareable catalog filters, validated profile export/import into a new profile, clipboard bug reports with selectable-text fallback, and explicitly scoped controller input badges/filtering. TikTok embeds now load only after selection, retaining direct links without JavaScript. Source backups remain independent from browser profile exports. The self-hosted browser workflow test covers these additions at phone and desktop widths with deterministic media playback. The owner approved publication on December 22, 2026.
+
 ## Diagnostics And Backup Tools
 
 Added local source analysis, checksum-verified source snapshots, safe restore into new directories, browser error catchers and configurable interaction/reload stress tests. Test-only frame probes record rejected promises, failed resources, CSP and WebGL events, DOM counts, heap readings and long tasks. Five diagnostic fixtures passed; source analysis reported no issues. The expanded integrated soak stalled and a retry encountered a closed browser, so extended stress stability remains unverified. These tools add no visitor telemetry or gameplay instrumentation. The owner approved publication on December 20, 2026. See TESTING.md for commands, storage guidance and limitations.

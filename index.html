@@ -167,6 +167,7 @@ footer{border-top:1px solid var(--line);padding-block:2rem;text-align:center;fon
   .sun,.emb .rays,.emb .coil,.pill{animation:none}
   html{scroll-behavior:auto}
 }
+@media(max-width:480px){#catalog-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}#catalog-tools label{min-width:0;width:auto}#catalog-tools label:first-child{grid-column:1/-1}#catalog-tools input,#catalog-tools select{box-sizing:border-box;width:100%;min-width:0}#catalog-tools #random-game{grid-column:1/-1;grid-row:5}#catalog-tools .btn{width:100%;padding-inline:8px;letter-spacing:0}}
 </style>
 <style>
 main > section[hidden], .hero[hidden], .sound-control[hidden]{display:none}
@@ -303,6 +304,8 @@ nav a[aria-current="page"]{color:var(--yel);border-color:var(--red)}
         <label for="game-genre">Genre<select id="game-genre"><option value="">All genres</option></select></label>
         <label for="game-mobile">Mobile support<select id="game-mobile"><option value="">All games</option><option value="friendly">Mobile-friendly</option><option value="desktop">Desktop only</option><option value="unknown">Not yet verified</option></select></label>
         <button class="btn" id="random-game" type="button">Surprise me</button>
+        <label for="game-library">Collection<select id="game-library"><option value="">All games</option><option value="favorites">Favorites</option><option value="recent">Recently played</option></select></label>
+        <label for="game-controller">Controller<select id="game-controller"><option value="">All games</option><option value="tested">Tested input paths</option></select></label>
       </div>
       <p id="game-results" role="status" aria-live="polite" hidden></p>
       <h3 id="start-here">Start here</h3>
@@ -392,15 +395,15 @@ nav a[aria-current="page"]{color:var(--yel);border-color:var(--red)}
         <div class="social-posts">
           <article>
             <h3><a href="https://www.tiktok.com/@professorzappatronic/video/7711196441372347662">Microlarp</a></h3>
-            <iframe class="tiktok-player" src="https://www.tiktok.com/player/v1/7711196441372347662" title="Microlarp beat on TikTok" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+            <button class="btn media-load" type="button" data-media="7711196441372347662" hidden>Play Microlarp</button>
           </article>
           <article>
             <h3><a href="https://www.tiktok.com/@professorzappatronic/video/7710856594988289293">Nuclear Biohazard</a></h3>
-            <iframe class="tiktok-player" src="https://www.tiktok.com/player/v1/7710856594988289293" title="Nuclear Biohazard beat on TikTok" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+            <button class="btn media-load" type="button" data-media="7710856594988289293" hidden>Play Nuclear Biohazard</button>
           </article>
           <article>
             <h3><a href="https://www.tiktok.com/@professorzappatronic/video/7704546407482395918">Highway 3000</a></h3>
-            <iframe class="tiktok-player" src="https://www.tiktok.com/player/v1/7704546407482395918" title="Highway 3000 beat preview on TikTok" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+            <button class="btn media-load" type="button" data-media="7704546407482395918" hidden>Play Highway 3000</button>
           </article>
         </div>
     </div>
@@ -532,6 +535,8 @@ nav a[aria-current="page"]{color:var(--yel);border-color:var(--red)}
         <label for="bug-description">What happened?<textarea id="bug-description" required maxlength="2500"></textarea></label>
         <label for="bug-device">Device and browser<input id="bug-device" maxlength="300" placeholder="For example: Windows, Chrome"></label>
         <button class="btn" type="submit">Prepare email report</button>
+        <button class="btn" id="bug-copy" type="button">Copy report</button>
+        <textarea id="bug-copy-fallback" aria-label="Prepared bug report" readonly hidden></textarea>
         <p id="bug-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -541,7 +546,7 @@ nav a[aria-current="page"]{color:var(--yel);border-color:var(--red)}
 
 <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-heading">
   <h2 id="profile-heading">Browser Profiles</h2>
-  <p>Profiles keep your site ratings separate on this browser. No password, cloud sync or shared game saves.</p>
+  <p>Profiles keep ratings, favorites and recently played separate. Exports contain site preferences, not in-game saves. No password or cloud sync.</p>
   <p class="profile-status" id="profile-current"></p>
   <form id="profile-create">
     <label for="profile-name">New profile name<input id="profile-name" maxlength="32" required autocomplete="off"></label>
@@ -551,6 +556,8 @@ nav a[aria-current="page"]{color:var(--yel);border-color:var(--red)}
   <div class="profile-actions">
     <button class="btn" id="profile-guest" type="button">Switch to Guest</button>
     <button class="btn" id="profile-delete" type="button">Delete profile</button>
+    <button class="btn" id="profile-export" type="button">Export profile</button>
+    <label>Import as new profile<input id="profile-import" type="file" accept="application/json,.json"></label>
     <button class="btn" id="profile-close" type="button">Close</button>
   </div>
 </dialog>
@@ -624,8 +631,10 @@ nav a[aria-current="page"]{color:var(--yel);border-color:var(--red)}
 })();
 </script>
 <script src="game-blurbs.js?v=titles-20261128"></script>
-<script src="profiles.js?v=1"></script>
-<script src="games.js?v=phone-followup-20261128"></script>
+<script src="profiles.js?v=library-20261220"></script>
+<script src="library.js?v=20261220"></script>
+<script src="games.js?v=library-20261220"></script>
+<script src="media-load.js?v=20261220"></script>
 <script src="controller.js?v=controller-20261206" defer></script>
 <link rel="stylesheet" href="mini-fullscreen.css">
 <script src="mini-fullscreen.js" defer></script>

@@ -1,5 +1,13 @@
 # Browser Checks
 
+## Page Improvements
+
+Run `npm run test:improvements` for self-hosted checks of favorites/recent-player visits, URL filters, safe new-profile export/import, invalid import rejection, clipboard success/fallback, media activation and 390/1280px layouts. TikTok is replaced with a deterministic fixture; real external playback is not certified. Screenshots are written to the system temporary directory.
+
+Favorites and the last 50 player visits are browser-local and profile-scoped, separate from ratings and in-game saves. Recently played means the catalog player was opened, not campaign progress or completion. Profile JSON imports create a new profile and never replace the current one. Files are limited to 100KB and validated before saving. Exports contain site ratings, favorites and history, not credentials or game saves. Keep exports private if browsing history is sensitive.
+
+Search, genre, mobile, collection and controller filters are encoded in URL query parameters; typing updates the current history entry. Controller filtering includes only Heartbox shared input paths and Photon native menu activation covered by existing tests, not full controller campaign certification. Music embeds load only after selection; direct title links remain available without JavaScript. Bug reports offer clipboard copy and a selectable-text fallback.
+
 ## Diagnostics And Backups
 
 Run `npm run diagnose` for standalone JavaScript syntax, duplicate catalog slugs, missing catalog targets/images, source size totals and the ten largest files. This does not execute games, parse inline HTML scripts or prove full link accessibility.

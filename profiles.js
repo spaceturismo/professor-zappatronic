@@ -33,7 +33,7 @@
   }
 
   function ratingKey(id) { return id ? guestRatingKey + ':' + id : guestRatingKey; }
-  window.zappatronicProfiles = { ratingKey: ratingKey(state.active) };
+  window.zappatronicProfiles = { ratingKey: ratingKey(state.active), id: state.active };
 
   function save(next) {
     try {
@@ -87,14 +87,39 @@
     save({ active: id, profiles: state.profiles.concat([{ id: id, name: name }]) });
   });
   document.getElementById('profile-delete').addEventListener('click', function () {
-    if (!active || !available || !window.confirm('Delete ' + active.name + ' and their site ratings from this browser?')) return;
+    if (!active || !available || !window.confirm('Delete ' + active.name + ' and their site ratings, favorites and history from this browser?')) return;
     try {
       localStorage.setItem(storageKey, JSON.stringify({ active: null, profiles: state.profiles.filter(function (profile) { return profile.id !== active.id; }) }));
       localStorage.removeItem(ratingKey(active.id));
+      localStorage.removeItem('zappatronic-library-v1:' + active.id);
       window.location.reload();
     } catch (error) { status.textContent = 'Profile deletion could not be completed.'; }
   });
   window.addEventListener('storage', function (event) {
     if (event.key === storageKey || event.key === null) window.location.reload();
+  });
+  document.getElementById('profile-export').addEventListener('click', function () {
+    try {
+      var data = { version: 1, name: active ? active.name : 'Guest', ratings: JSON.parse(localStorage.getItem(ratingKey(state.active)) || '{}'), library: window.zappatronicLibrary.state };
+      var url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      var link = document.createElement('a'); link.href = url; link.download = 'zappatronic-profile.json'; link.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (error) { status.textContent = 'Profile export failed.'; }
+  });
+  document.getElementById('profile-import').disabled = !available;
+  document.getElementById('profile-import').addEventListener('change', async function (event) {
+    var file = event.target.files[0];
+    try {
+      if (!available || !file || file.size > 100000 || state.profiles.length >= 20) throw new Error('Import unavailable or file too large');
+      var data = JSON.parse(await file.text());
+      if (data.version !== 1 || typeof data.name !== 'string' || !data.name.trim() || data.name.length > 32 || !data.ratings || Array.isArray(data.ratings) || typeof data.ratings !== 'object' || Object.keys(data.ratings).some(function (slug) { return !/^[a-z0-9_-]+$/i.test(slug) || !Number.isInteger(data.ratings[slug]) || data.ratings[slug] < 1 || data.ratings[slug] > 5; })) throw new Error('Invalid profile file');
+      var library = window.zappatronicLibrary.validate(data.library);
+      var id = crypto.randomUUID();
+      var name = data.name.slice(0, 21) + ' (imported)';
+      localStorage.setItem(ratingKey(id), JSON.stringify(data.ratings));
+      localStorage.setItem('zappatronic-library-v1:' + id, JSON.stringify(library));
+      save({ active: id, profiles: state.profiles.concat([{ id: id, name: name }]) });
+    } catch (error) { status.textContent = 'Import failed: ' + error.message; }
+    event.target.value = '';
   });
 }());
