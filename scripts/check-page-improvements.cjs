@@ -73,6 +73,12 @@ test('library, profile transfer, filters, media gating and bug clipboard workflo
     assert.match(await page.locator('#bug-copy-fallback').inputValue(), /orb-runner/);
     await page.goto(base + '/#music');
     assert.equal(mediaRequests, 0);
+    const tracks = await page.locator('#tiktok-beats article').evaluateAll(articles => articles.map(article => ({ title: article.querySelector('h3').textContent, href: article.querySelector('a').href, id: article.querySelector('[data-media]').dataset.media })));
+    assert.equal(tracks.length, 8);
+    assert.equal(new Set(tracks.map(track => track.id)).size, 8);
+    assert.deepEqual(tracks.slice(0, 5).map(track => track.title), ['Larp Hype Empire', 'Larp A Million', 'Larp Tensions', 'Larp for your thoughts', 'Larp-Maniac']);
+    for (const track of tracks) assert.equal(track.href, 'https://www.tiktok.com/@dahgoat0001/video/' + track.id);
+    assert.equal(await page.locator('a[href*="tiktok.com/@professorzappatronic"]').count(), 0);
     await page.getByRole('button', { name: 'Play Microlarp', exact: true }).click();
     await page.locator('iframe.tiktok-player').waitFor();
     await page.frameLocator('iframe.tiktok-player').getByRole('heading', { name: 'Media fixture' }).waitFor();

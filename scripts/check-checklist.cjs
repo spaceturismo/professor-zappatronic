@@ -25,7 +25,7 @@ const base = process.env.CHECKLIST_BASE || 'http://127.0.0.1:8801';
       await page.locator('#tiktok-beats').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#tiktok-beats').isVisible(), true);
       assert.equal(await page.locator('.tiktok-player').count(), 0);
-      assert.equal(await page.locator('#tiktok-beats [data-media]').count(), 3);
+      assert.equal(await page.locator('#tiktok-beats [data-media]').count(), 8);
       await page.getByRole('link', { name: 'Latest drops', exact: true }).click();
       await page.locator('#tiktok-beats').waitFor({ state: 'hidden' });
       await page.getByRole('link', { name: 'Contact', exact: true }).click();
